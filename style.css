@@ -1,0 +1,537 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fef3e6 0%, #ffded5 100%);
+            font-family: 'Segoe UI', 'Quicksand', 'Poppins', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .page {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 248, 240, 0.85);
+            backdrop-filter: blur(3px);
+            border-radius: 70px;
+            box-shadow: 0 25px 45px rgba(100, 55, 40, 0.2);
+            padding: 30px 25px;
+            transition: all 0.3s ease;
+        }
+
+        .intro-page {
+            text-align: center;
+        }
+
+        .character-duo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            min-height: 220px;
+        }
+
+        .character-card {
+            background: #fff4ec;
+            border-radius: 60px;
+            padding: 15px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .avatar {
+            width: 260px;
+            height: 280px;
+            object-fit: contain;
+            filter: drop-shadow(4px 8px 12px rgba(0,0,0,0.1));
+        }
+
+        .hidden-character {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .visible-character {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .story-bubble {
+            background: #fae1cf;
+            border-radius: 48px;
+            padding: 20px 28px;
+            margin: 25px auto;
+            max-width: 700px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #4b2a1a;
+            border: 2px solid #ffbc8c;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 0 #d49464;
+        }
+
+        .story-bubble:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #d49464;
+        }
+
+        .skip-intro {
+            background: #e6c6b2;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 60px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #cc6b4a, #aa4e6e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .mood-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0 15px;
+        }
+
+        .mood-btn {
+            background: #ffe1cf;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 12px 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.15s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .mood-btn:hover {
+            background: #ffc9ae;
+            transform: scale(0.96);
+        }
+
+        .mood-page {
+            display: none;
+        }
+
+        .back-home {
+            background: #e6c6b2;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .mission-today {
+            background: #ffe4d5;
+            border-radius: 55px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+
+        .mission-card {
+            background: white;
+            border-radius: 50px;
+            padding: 30px 20px;
+            margin-top: 15px;
+        }
+
+        .mission-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #9b4b2c;
+        }
+
+        .mission-desc {
+            font-size: 1.2rem;
+            color: #6b4a38;
+        }
+
+        .next-hint-mission {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .games-room {
+            margin-top: 40px;
+            background: #fff3eb;
+            border-radius: 55px;
+            padding: 25px;
+            border: 2px solid #ffcfb0;
+        }
+
+        .games-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .game-containers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .game-box {
+            background: #fffaf5;
+            border-radius: 48px;
+            flex: 1;
+            min-width: 280px;
+            padding: 20px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        canvas {
+            background: #fef3e6;
+            border-radius: 28px;
+            box-shadow: inset 0 0 0 2px #ffd0b5, 0 4px 12px rgba(0,0,0,0.05);
+            cursor: crosshair;
+            width: 100%;
+            height: auto;
+            background-color: #fff7f0;
+        }
+
+        .whiteboard-tools {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .whiteboard-tools button {
+            background: #ffd9c4;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .puzzle-tile {
+            background: #ffe1cf;
+            border-radius: 20px;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.05s linear;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .puzzle-tile.empty {
+            background: #eedbcb;
+        }
+
+        .reset-game {
+            margin-top: 12px;
+            background: #ffbd91;
+            width: 100%;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .sync-status {
+            background: #e9d9cd;
+            border-radius: 40px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 25px;
+            color: #bc8868;
+        }
+        /* Add these new styles to your existing CSS */
+
+/* Game Tabs */
+.game-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+    justify-content: center;
+}
+
+.game-tab {
+    background: #ffd9c4;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.75rem;
+    transition: 0.1s;
+}
+
+.game-tab.active {
+    background: #ffaa77;
+    color: white;
+}
+
+.game-tab:active {
+    transform: scale(0.95);
+}
+
+.game-panel {
+    background: #fffaf5;
+    border-radius: 28px;
+    padding: 16px;
+    margin-top: 5px;
+    min-height: 350px;
+}
+
+/* Would You Rather Game */
+.question-box {
+    background: #fff0e5;
+    padding: 20px;
+    border-radius: 28px;
+    margin: 10px 0;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.game-btn {
+    background: #ffd9c4;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* Tic-Tac-Toe */
+.ttt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 280px;
+    margin: 15px auto;
+}
+
+.ttt-cell {
+    background: #ffe1cf;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.05s;
+}
+
+.ttt-cell:active {
+    transform: scale(0.95);
+}
+
+.ttt-status {
+    text-align: center;
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+/* Memory Match Game */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 320px;
+    margin: 15px auto;
+}
+
+.memory-card {
+    background: #ffe1cf;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.1s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.memory-card.matched {
+    background: #c8e6c9;
+    cursor: default;
+    opacity: 0.7;
+}
+
+.memory-card:active {
+    transform: scale(0.95);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .game-tab {
+        padding: 6px 12px;
+        font-size: 0.7rem;
+    }
+    
+    .ttt-cell {
+        font-size: 1.8rem;
+    }
+    
+    .memory-card {
+        font-size: 1.3rem;
+    }
+    
+    .question-box {
+        font-size: 0.95rem;
+        padding: 15px;
+    }
+}
+
+        @media (max-width: 700px) {
+            .page { padding: 20px; }
+            .mission-title { font-size: 1.5rem; }
+        }
+        @media (max-width: 480px) {
+    .page {
+        padding: 12px;
+        border-radius: 25px;
+    }
+    
+    .character-card {
+        padding: 8px 12px;
+    }
+    
+    .avatar {
+        width: 70px;
+        height: 70px;
+    }
+    
+    h1 {
+        font-size: 1.6rem;
+    }
+    
+    .mission-title {
+        font-size: 1.1rem;
+    }
+    
+    .mission-desc {
+        font-size: 0.8rem;
+    }
+    
+    .game-box {
+        min-width: 100%;
+    }
+    
+    .mood-btn {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+    }
+    
+    .story-bubble {
+        font-size: 0.85rem;
+        padding: 12px 14px;
+    }
+    
+    .games-title {
+        font-size: 1.1rem;
+    }
+    
+    .puzzle-tile {
+        font-size: 1.2rem;
+    }
+}
+
+/* for very small phones */
+@media (max-width: 360px) {
+    .avatar {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .character-card span {
+        font-size: 0.7rem;
+    }
+    
+    .mission-card {
+        padding: 12px;
+    }
+    
+    .whiteboard-tools button {
+        padding: 6px 10px;
+        font-size: 0.7rem;
+    }
+}
+
+/* touch-friendly adjustments */
+button, .mood-btn, .puzzle-tile, .story-bubble, .skip-intro, .back-home {
+    touch-action: manipulation;
+}
+
+/* fix canvas touch drawing */
+canvas {
+    touch-action: none;
+}
